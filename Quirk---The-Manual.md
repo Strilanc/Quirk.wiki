@@ -176,3 +176,15 @@ Detectors perform a collapsing measurement, and show a *CLICK* (or not) dependin
 Detectors are more flexible than the normal Measurement Gate (e.g. you can control them, you can use lots and lots of them, and they don't lock down a qubit into a bit).
 The downside of using Detectors is that they force the circuit to constantly be re-simulated and also Quirk doesn't have a mechanism to accumulate statistics over time.
 If you want to know information such as "how often is this state correct when the measurement result is ON", you have to use the Measurement Gate and a controlled display instead.
+
+# Advanced Techniques
+
+## View the unitary matrix of a circuit via the state channel duality
+
+Quirk happens to lay out amplitude displays in a grid, instead of a long thin column.
+A happy coincidence of this layout is that, when applying an operation to one half of a set of EPR pairs, the state display shows the matrix of the operation.
+(Or rather, amplitudes that are proportional to the entries of the matrix.)
+
+For example, note how the output display of this circuit is showing the matrix of a Fourier transform:
+
+![qft matrix](https://user-images.githubusercontent.com/79941/54894248-eebd4680-4e76-11e9-830e-7286aad7958e.png)
