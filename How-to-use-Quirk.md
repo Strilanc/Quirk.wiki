@@ -40,7 +40,6 @@ Here are the basic available actions:
 - **Saving a Circuit**
     Bookmark the page.
     As you edit the circuit, Quirk actively rewrites the URL in the address bar so that it points at the current circuit.
-    (My goal as the maintained of Quirk is to make sure these links never, ever break. If you ever see a link that used to work stop working, please open an issue immediately.)
     You can also save the circuit by using the Export button above the circuit editing area.
     You can export an escaped link, an offline copy of Quirk defaulting to the current circuit, a JSON representation of the current circuit, or a JSON representation of the entire simulator output.
 - **Gate Dragging**
