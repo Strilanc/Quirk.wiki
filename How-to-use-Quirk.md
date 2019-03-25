@@ -130,7 +130,7 @@ Here are the four important kinds of displays.
 
     ![density matrix display](https://github.com/Strilanc/Quirk/blob/master/doc/MANUAL_density-display.png)
 
-    The advance of the density matrix display over the amplitude display is that it works even if there is entanglement between the covered qubits and other qubits.
+    The advantage of the density matrix display over the amplitude display is that it works even if there is entanglement between the covered qubits and other qubits.
     The downside is that it contains significantly more information; it's harder to read.
     As with the amplitude display, the density matrix display shows complex numbers using circles with phase indicators.
 
