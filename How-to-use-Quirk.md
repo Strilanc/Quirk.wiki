@@ -45,6 +45,12 @@ Here are the basic available actions:
 - **Gate Dragging**
     Gates can be added to the circuit by dragging them out of the toolbox and into the circuit.
     Gates can be removed from the circuit by dragging them outside of the circuit area.
+- **Adding a Qubit**
+    Whenever you are dragging a gate, an extra qubit line will appear at the bottom of the circuit.
+    If you drop the gate on this new qubit line, it will become permanently added.
+    To add more qubits, keep picking up a gate and dropping it on the new qubit line that appears.
+    To reduce the number of qubits, remove all gates from the bottom-most qubit line.
+    The maximum number of qubits is 16.
 - **Gate Duplicating**
     You can make a copy of a gate in the circuit by holding *shift* before dragging the gate.
 - **Gate Deleting**
