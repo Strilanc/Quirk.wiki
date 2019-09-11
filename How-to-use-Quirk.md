@@ -1,10 +1,10 @@
 Quirk is a drag-and-drop quantum circuit simulator, great for manipulating and exploring small quantum circuits.
 Quirk's visual style gives a reasonably intuitive feel of what is happening, state displays update in real time as you change the circuit, and the general experience is fast and interactive.
 
-Using Quirk mostly amounts to dragging gates from the toolboxes, dropping those gates into the circuit, and looking at the state displays inside and to the right of the circuit. A live version of Quirk is available at [algassert.com/quirk](http://algassert.com/quirk), but you can also get the code from [github.com/Strilanc/Quirk](https://github.com/Strilanc/Quirk) and build your own version.
+Using Quirk mostly amounts to dragging gates from the toolboxes, dropping those gates into the circuit, and looking at the state displays inside and to the right of the circuit.
+A live version of Quirk is available at [algassert.com/quirk](http://algassert.com/quirk), but you can also get the code from [github.com/Strilanc/Quirk](https://github.com/Strilanc/Quirk) and build your own version.
 
-
-Quirk is free an open source software. The source code is available under a permissive apache license that allows anyone to make and distribute their own modified versions.
+Quirk is free an open source software. The source code is available under a permissive Apache license that allows anyone to make and distribute their own modified versions.
 For example, someone wanted to simplify Quirk in order to teach high school students, so they forked ["Quirky"](https://github.com/amsqi/Quirky) out of Quirk.
 And that's just fantastic.
 
@@ -61,8 +61,10 @@ Here are the basic available actions:
     You can duplicate entire columns of gates by holding both the *shift* key and the *control* key before dragging a gate in that column.
 - **Row Dragging**
     You can drag entire rows of gates by holding the *control* key and then dragging the initial state indicator at the left of a qubit's wire.
+- **Gate Alternation**:
+    Hold the *alt* key when starting to drag a gate, column, or wire to replace the affected gates with their alternates. The alternate of most (but not all) gates is their inverse.
 - **Change Initial State**
-    You can change the initial state of a qubit by clicking on the initial state indicator at the left of the qubit's wire. This will cycle through the six available states: |0⟩, |1⟩, |+⟩, |-⟩, |i⟩, and |-i⟩.
+    You can change the initial state of a qubit by clicking on the initial state indicator at the left of the qubit's wire. This will cycle through the six available states: |0⟩, |1⟩, |+⟩, |-⟩, |i⟩, and |-i⟩. Middle click the state indicator to quickly return to |0⟩.
 - **Gate Resizing**
     Some gates, such as the arithmetic gates and the QFT gate, are resizable.
     When these gates are in the circuit area there is a "resize" tab at their bottom.
@@ -181,6 +183,18 @@ Detectors perform a collapsing measurement, and show a *CLICK* (or not) dependin
 Detectors are more flexible than the normal Measurement Gate (e.g. you can control them, you can use lots and lots of them, and they don't lock down a qubit into a bit).
 The downside of using Detectors is that they force the circuit to constantly be re-simulated and also Quirk doesn't have a mechanism to accumulate statistics over time.
 If you want to know information such as "how often is this state correct when the measurement result is ON", you have to use the Measurement Gate and a controlled display instead.
+
+# Arithmetic
+
+Quirk includes several gates for performing arithmetic.
+For example, the **+1** gate will increment a group of qubits.
+More specifically, it will permute the computational basis states such that |0..00⟩ goes to |0..01⟩ which goes to |0..10⟩ which goes to |0..11⟩ and so forth until |1..11⟩ which goes to |0..00⟩.
+
+For flexibility, many arithmetic gates are split into two parts: the *input* and the *action*.
+For example, the **+A** gate is the action part of an addition.
+It must be accompanied by an **Input A** gate in the same column.
+Together they form an operation that sends each computational basis state |i⟩|a⟩ to |i⟩|a+i (mod 2^len(a))⟩.
+The input value A can also be a classical constant specified by a **Set Default A** gate.
 
 # Advanced Techniques
 
