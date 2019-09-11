@@ -190,10 +190,10 @@ Quirk includes several gates for performing arithmetic.
 For example, the **+1** gate will increment a group of qubits.
 More specifically, it will permute the computational basis states such that |0..00⟩ goes to |0..01⟩ which goes to |0..10⟩ which goes to |0..11⟩ and so forth until |1..11⟩ which goes to |0..00⟩.
 
-For flexibility, many arithmetic gates are split into two parts: the *input* and the *action*.
-For example, the **+A** gate is the action part of an addition.
+For flexibility, many arithmetic gates are split into two parts: the *input* and the *effect*.
+For example, the **+A** gate is the effect part of an addition.
 It must be accompanied by an **Input A** gate in the same column.
-Together they form an operation that sends each computational basis state |i⟩|a⟩ to |i⟩|a+i (mod 2^len(a))⟩.
+Together they form an operation that sends each computational basis state |A⟩|E⟩ to |A⟩|E+A (mod 2^len(E))⟩.
 The input value A can also be a classical constant specified by a **Set Default A** gate.
 
 # Advanced Techniques
