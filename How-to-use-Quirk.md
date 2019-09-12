@@ -209,10 +209,16 @@ For example, note how the output display of this circuit is showing the matrix o
 ## URL Circuit Editing
 
 Quirk encodes the current circuit into the URL.
-You can edit the circuit by manually rewriting the URL.
-For example, to replace all Hadamard gates with Y gates, you can copy the URL into a text editor then use the text editor's replace-all functionality to replace `"H"` with `"Y"`, then paste back into the URL and hit enter.
+The encoding is a JSON dictionary containing a list of the columns in the circuit, where each column is a list of gate ids.
+A gate id is either a string (such as `"H"` for Hadamard) or the number 1 meaning empty / identity.
+For example, `#circuit={"cols":[[1,"H"],["X","•"]]}` describes a circuit with a Hadamard on the second qubit and then a CNOT from the second qubit to the first qubit.
 
-Currently, the only way to delete or edit a custom gate is via URL editing.
+You can edit the circuit by manually rewriting the JSON in the URL.
+This makes it easy to do some tasks that would otherwise be tedious.
+For example, suppose you have a circuit with a few dozen Hadamards and you want to replace those Hadamards with Y gates.
+You can do this slowly with a lot of mouse dragging, or quickly by copying the URL into a text editor then using the text editor's replace-all functionality to replace `"H"` with `"Y"` then pasting back into the address bar and hitting enter.
+
+Currently, unfortunately, the only way to delete or edit a custom gate is via URL editing.
 
 ## Unlisted Gates
 
