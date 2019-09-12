@@ -142,8 +142,6 @@ Here are the four important kinds of displays.
     The downside is that it contains significantly more information; it's harder to read.
     As with the amplitude display, the density matrix display shows complex numbers using circles with phase indicators.
 
-There is also a sample display, which shows samples from the probability distribution shown by the chance display.
-
 ## Conditioning Displays
 
 An important aspect of using displays effectively is *conditioning* them on other qubits.
@@ -207,3 +205,27 @@ A happy coincidence of this layout is that, when applying an operation to one ha
 For example, note how the output display of this circuit is showing the matrix of a Fourier transform:
 
 ![qft matrix](https://github.com/Strilanc/Quirk/blob/master/doc/MANUAL_state-channel-duality.png)
+
+## URL Circuit Editing
+
+Quirk encodes the current circuit into the URL.
+You can edit the circuit by manually rewriting the URL.
+For example, to replace all Hadamard gates with Y gates, you can copy the URL into a text editor then use the text editor's replace-all functionality to replace `"H"` with `"Y"`, then paste back into the URL and hit enter.
+
+Currently, the only way to delete or edit a custom gate is via URL editing.
+
+## Unlisted Gates
+
+Quirk has gates that aren't included in the toolboxes.
+You can only access these gates by directly editing their ID into the URL.
+These gates include, but are not limited to:
+
+- "**^=A2**": The XOR gate.
+- "**+=AA2**": The square-accumulate gate.
+- "**+ABmodR2**": The modular multiply-accumulate gate.
+- "**revinputA2**" and "**revinputB2**": Input gates with reversed qubit order.
+- "**Flip<A2**": Pivot-flip gate. Reverses the order of computational basis states less than the pivot A.
+- "**__unstable__UniversalNot**": A non-physical single qubit gate that inverts through the origin of the Bloch sphere instead of through one its axes. See if you can figure out how it would allow FTL communication if it existed in reality!
+- "**__error__**": A gate that purposefully causes an error inside the simulator for testing purposes.
+- "**X^⅛**", "**Z^⅟₁₆**", and similar: fixed-angle rotations obsoleted by the custom formula gates. Many of these gates appear in the example QFT circuit.
+- "**Sample2**": A display that showed probabilistic samples. Obsoleted by detectors, which actually sample.
