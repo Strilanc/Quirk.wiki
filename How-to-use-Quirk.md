@@ -208,7 +208,7 @@ For example, note how the output display of this circuit is showing the matrix o
 
 ## URL Circuit Editing
 
-Quirk encodes the current circuit into the URL.
+Quirk encodes the current circuit into the URL shown in your browser's address bar.
 The encoding is a JSON dictionary containing a list of the columns in the circuit, where each column is a list of gate ids.
 A gate id is either a string (such as `"H"` for Hadamard) or the number 1 meaning empty / identity.
 For example, `#circuit={"cols":[[1,"H"],["X","•"]]}` describes a circuit with a Hadamard on the second qubit and then a CNOT from the second qubit to the first qubit.
