@@ -4,7 +4,7 @@ Quirk's visual style gives a reasonably intuitive feel of what is happening, sta
 Using Quirk mostly amounts to dragging gates from the toolboxes, dropping those gates into the circuit, and looking at the state displays inside and to the right of the circuit.
 A live version of Quirk is available at [algassert.com/quirk](http://algassert.com/quirk), but you can also get the code from [github.com/Strilanc/Quirk](https://github.com/Strilanc/Quirk) and build your own version.
 
-Quirk is free an open source software. The source code is available under a permissive Apache license that allows anyone to make and distribute their own modified versions.
+Quirk is free and open source software. The source code is available under a permissive Apache license that allows anyone to make and distribute their own modified versions.
 For example, someone wanted to simplify Quirk in order to teach high school students, so they forked ["Quirky"](https://github.com/amsqi/Quirky) out of Quirk.
 And that's just fantastic.
 
