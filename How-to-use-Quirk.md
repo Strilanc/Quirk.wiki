@@ -231,7 +231,7 @@ These gates include, but are not limited to:
 - `"+ABmodR2"`: The modular multiply-accumulate gate.
 - `"revinputA2"` and `"revinputB2"`: Input gates with reversed qubit order.
 - `"Flip<A2"`: Pivot-flip gate. Reverses the order of computational basis states less than the pivot A.
-- `"__unstable__UniversalNot"`: A non-physical single qubit gate that inverts through the origin of the Bloch sphere instead of through one its axes. See if you can figure out how it would allow FTL communication if it existed in reality!
+- `"__unstable__UniversalNot"`: The non-physical single qubit "universal not" gate that inverts through the origin of the Bloch sphere instead of through one its axes. See if you can figure out how it would allow FTL communication if it existed in reality!
 - `"__error__"`: A gate that purposefully causes an error inside the simulator for testing purposes.
 - `"X^⅛"`, `"Z^⅟₁₆"`, and similar: fixed-angle rotations obsoleted by the custom formula gates. Many of these gates appear in the example QFT circuit.
 - `"Sample2"`: A display that showed probabilistic samples. Obsoleted by detectors, which actually sample.
