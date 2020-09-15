@@ -79,6 +79,23 @@ Here are the basic available actions:
     The basic "qubit must be on" control is in the leftmost group of the top toolbox.
 
 
+# Conventions
+
+- **Gate powers**: Quirk prefers to use Pauli gates that have been raised to a power instead of exponentiated.
+For example, Quirk's toolbox uses S = Z^(1/2) = diag(1, i) instead of Rz(pi/2) = exp(-i Z pi/2) = diag((1-i)/√2, (1+i)/√2).
+These gates are equivalent up to global phase, but have different effects when controlled.
+Raising to a power is more natural when performing circuit decompositions, and has the benefit of passing through the usual Pauli gates instead of the Pauli gates times i.
+In the world beyond Quirk, exponentiation is more common (presumably because that is how you compute the unitary effect of applying a Hamiltonian to a physical system for a certain amount of time).
+
+- **XYZ controls**: Quirk has X and Y basis controls in addition to the usual Z basis controls.
+For example, the ⊕ control conditions on the control qubit being in the |-⟩ state.
+It is equivalent to a Z control conjugated by Hadamards (i.e. H●H).
+These controls were introduced by Quirk and are not common in papers or textbooks.
+
+- **Qubit order**: When doing arithmetic or converting bits to integers, Quirk orders the qubits from least significant at the top to most significant at the bottom.
+If the top qubit is ON and the next qubit is OFF, then as a pair they represent the state |01⟩ (the number 1) instead of the state |10⟩ (the number 2).
+This is the opposite of the convention used in Mike and Ike.
+
 # Displays
 
 A *display* is an object that you place into a circuit in order to view information about the quantum state at particular places and times.
