@@ -245,6 +245,7 @@ These gates include, but are not limited to:
 
 - `"^=A2"`: The XOR gate.
 - `"+=AA2"`: The square-accumulate gate.
+- `"+cntA2"`: The Hamming-weight-accumulate gate. Adds the number of 1s in input A into the target register.
 - `"+ABmodR2"`: The modular multiply-accumulate gate.
 - `"revinputA2"` and `"revinputB2"`: Input gates with reversed qubit order.
 - `"Flip<A2"`: Pivot-flip gate. Reverses the order of computational basis states less than the pivot A.
