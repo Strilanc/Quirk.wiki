@@ -253,5 +253,3 @@ These gates include, but are not limited to:
 - `"__error__"`: A gate that purposefully causes an error inside the simulator for testing purposes.
 - `"X^⅛"`, `"Z^⅟₁₆"`, and similar: fixed-angle rotations obsoleted by the custom formula gates. Many of these gates appear in the example QFT circuit.
 - `"Sample2"`: A display that showed probabilistic samples. Obsoleted by detectors, which actually sample.
-
---Editted by Haria--
